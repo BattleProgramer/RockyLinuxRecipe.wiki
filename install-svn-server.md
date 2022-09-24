@@ -1,30 +1,22 @@
 ### install svn server
 
-`
+``
 yum update
 
 yum install httpd subversion mod_dav_svn
 
 vi /etc/httpd/conf.modules.d/10-subversion.conf
 
---(在最後面插入以下文字)--
-Alias /svn /var/www/svn
-
-<Location /svn>
-
-DAV svn
-
-SVNParentPath /var/www/svn/
-
-AuthType Basic
-
-AuthName "SVN Repository"
-
-AuthUserFile /etc/svn-auth-accounts
-
-Require valid-user
-
-</Location>
+``--(在最後面插入以下文字)--
+``Alias /svn /var/www/svn
+``<Location /svn>
+``DAV svn
+``SVNParentPath /var/www/svn/
+``AuthType Basic
+``AuthName "SVN Repository"
+``AuthUserFile /etc/svn-auth-accounts
+``Require valid-user
+``</Location>
 
 --(在最後面插入以下文字)--
 :wq!
@@ -65,4 +57,3 @@ mkdir u6
 cd u6
 vi (製造一些檔案於此處)....
 svn import -m "First SVN Repo" /mnt/u6/ file:///var/www/svn/repo/testrepo
-`
