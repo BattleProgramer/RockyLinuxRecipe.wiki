@@ -1,23 +1,19 @@
 ### install svn server
 
-``
+<pre><code>
 yum update
-
 yum install httpd subversion mod_dav_svn
-
 vi /etc/httpd/conf.modules.d/10-subversion.conf
-
-``--(在最後面插入以下文字)--
-``Alias /svn /var/www/svn
-``<Location /svn>
-``DAV svn
-``SVNParentPath /var/www/svn/
-``AuthType Basic
-``AuthName "SVN Repository"
-``AuthUserFile /etc/svn-auth-accounts
-``Require valid-user
-``</Location>
-
+--(在最後面插入以下文字)--
+Alias /svn /var/www/svn
+<Location /svn>
+DAV svn
+SVNParentPath /var/www/svn/
+AuthType Basic
+AuthName "SVN Repository"
+AuthUserFile /etc/svn-auth-accounts
+Require valid-user
+</Location>
 --(在最後面插入以下文字)--
 :wq!
 
@@ -32,11 +28,11 @@ chown apache.apache repo/
 chcon -R -t httpd_sys_content_t /var/www/svn/repo/
 chcon -R -t httpd_sys_rw_content_t /var/www/svn/repo/
 
-------(防火牆指令失效)------
+//(防火牆指令失效)
 firewall -cmd --permanent --zone=public --add-service=http
 firewall -cmd --permanent --zone=public --add-service=https
 firewall -cmd --reload
-------(防火牆指令失效)------
+//(防火牆指令失效)
 
 systemctl enable httpd.service
 systemctl restart httpd.service
@@ -57,3 +53,16 @@ mkdir u6
 cd u6
 vi (製造一些檔案於此處)....
 svn import -m "First SVN Repo" /mnt/u6/ file:///var/www/svn/repo/testrepo
+ifconfig (找出IP)
+//https://www.server-world.info/en/note?os=Rocky_Linux_8&p=initial_conf&f=2  (關閉防火牆做測試)
+systemctl status firewalld  //(確認防火牆是否啟動)
+systemctl stop firewalld  //(確認防火牆是否啟動)
+systemctl disable firewalld  //(確認防火牆是否啟動)
+
+//於桌面板SVN CHeckOUT 
+http://192.168.0.132/svn/repo/testrepo
+
+
+
+
+</code></pre>
