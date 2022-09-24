@@ -1,6 +1,7 @@
 ### install svn server
 
 yum update
+
 yum install httpd subversion mod_dav_svn
 cd /etc/httpd/conf.modules.d/
 vi 10-subversion.conf
