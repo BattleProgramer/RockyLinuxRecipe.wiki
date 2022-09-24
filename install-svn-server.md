@@ -1,5 +1,6 @@
 ### install svn server
 
+`
 yum update
 
 yum install httpd subversion mod_dav_svn
@@ -64,3 +65,4 @@ mkdir u6
 cd u6
 vi (製造一些檔案於此處)....
 svn import -m "First SVN Repo" /mnt/u6/ file:///var/www/svn/repo/testrepo
+`
